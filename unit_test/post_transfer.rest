@@ -1,0 +1,9 @@
+POST  http://127.0.0.1:8000/transfers/
+Content-Type: application/json
+Accept: application/json
+
+{
+    "customer_id": 4,
+    "recipient_id": 5,
+    "amount": "75.00"
+  }

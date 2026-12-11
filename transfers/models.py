@@ -1,12 +1,10 @@
-
 from django.db import models
-from django.core.validators import MinValueValidator, MaxValueValidator
 
 
 class Customer(models.Model):
     """Represents a customer who sends money."""
 
-    full_name = models.CharField(max_length=150)
+    full_name = models.CharField(max_length=100)
 
     account_number = models.CharField(
         max_length=60,
@@ -28,32 +26,24 @@ class Recipient(models.Model):
         related_name="recipients"
     )
 
-    full_name = models.CharField(max_length=150)
+    full_name = models.CharField(max_length=100)
 
     account_number = models.CharField(max_length=60)
 
     created_at = models.DateTimeField(auto_now_add=True)
 
-    class Meta:
-        constraints = [
-            models.UniqueConstraint(
-                fields=["customer", "account_number"],
-                name="unique_recipient_account_per_customer"
-            )
-        ]
-
     def __str__(self):
         return f"{self.full_name} ({self.account_number})"
 
-
-class Transfer(models.Model):
-    """Records a customer's money transfer."""
-
-    class Status(models.TextChoices):
+class Status(models.TextChoices):
         PENDING = "PENDING", "Pending"
         PAID = "PAID", "Paid"
         FAILED = "FAILED", "Failed"
         CANCELLED = "CANCELLED", "Cancelled"
+class Transfer(models.Model):
+    """Records a customer's money transfer."""
+
+    
 
     customer = models.ForeignKey(
         Customer,
@@ -68,22 +58,17 @@ class Transfer(models.Model):
     )
 
     amount = models.DecimalField(
-        max_digits=10,
-        decimal_places=2,
-        validators=[
-            MinValueValidator(10),
-            MaxValueValidator(1000)
-        ]
+        max_digits=6,
+        decimal_places=2
     )
 
     fee = models.DecimalField(
-        max_digits=10,
-        decimal_places=2,
-        validators=[MinValueValidator(2)]
+        max_digits=6,
+        decimal_places=2
     )
 
     total = models.DecimalField(
-        max_digits=10,
+        max_digits=6,
         decimal_places=2
     )
 
@@ -94,52 +79,15 @@ class Transfer(models.Model):
     )
 
     created_at = models.DateTimeField(auto_now_add=True)
-
+    
     class Meta:
         constraints = [
-            models.CheckConstraint(
-                condition=models.Q(
-                    amount__gte=10,
-                    amount__lte=1000
-                ),
-                name="transfer_amount_range"
-            ),
-
-            models.CheckConstraint(
-                condition=models.Q(fee__gte=2),
-                name="minimum_transfer_fee"
-            ),
-
-            models.CheckConstraint(
-                condition=models.Q(
-                    total=models.F("amount") + models.F("fee")
-                ),
-                name="transfer_total_correct"
-            ),
-
-            models.CheckConstraint(
-                condition=models.Q(
-                    status__in=[
-                        "PENDING",
-                        "PAID",
-                        "FAILED",
-                        "CANCELLED"
-                    ]
-                ),
-                name="transfer_valid_status"
-            )
-        ]
-
-        indexes = [
-            models.Index(
-                fields=["customer", "status", "-created_at"],
-                name="transfer_customer_status_idx"
-            ),
-            models.Index(
-                fields=["status", "created_at"],
-                name="transfer_status_created_idx"
-            )
-        ]
-
+            models.CheckConstraint(condition=models.Q(amount__gte=10,amount__lte=1000),name="transfer_amount_range"),
+            models.CheckConstraint(condition=models.Q(fee__gte=2),
+                                   name="minimum_transfer_fee"),
+            models.CheckConstraint(condition=models.Q(total=models.F("amount") + models.F("fee")),
+                                   name="transfer_total_correct"),
+            models.CheckConstraint(condition=models.Q(status__in=["PENDING", "PAID",   "FAILED",  "CANCELLED" ]),
+                                   name="transfer_valid_status"), ]
     def __str__(self):
         return f"Transfer #{self.id} - {self.status}"
