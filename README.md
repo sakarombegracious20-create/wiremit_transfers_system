@@ -23,4 +23,6 @@ type :
 tests 
 python manage.py tests
 
+in case u can encounter different names in my comits differnt from  email and others  Gracious Katyora and Gracious Sakarombe. Katyora is where l got married to 
+
 
