@@ -1,0 +1,23 @@
+Django>=5.2,<5.3
+djangorestframework>=3.16,<3.17
+
+# PostgreSQL database driver
+psycopg[binary]>=3.2,<4
+
+# Environment configuration
+python-dotenv>=1.0,<2
+
+# Production application server
+gunicorn>=23,<24
+
+# ==========================================
+# DEVELOPMENT AND TESTING TOOLS
+# ==========================================
+
+# Automated testing
+pytest>=8.0,<9
+pytest-django>=4.9,<5
+
+# Python code quality and linting
+ruff>=0.11,<1
+

@@ -1,0 +1,31 @@
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Python virtual environment
+venv/
+.venv
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Django local database
+db.sqlite3
+*.sqlite3
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# IDE settings
+.vscode/
+
+# Git-related
+*.log
+
+# Frontend
+node_modules/
+dist/
